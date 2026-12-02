@@ -10,6 +10,10 @@ Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movend
 
 **Resultado principal:** _(preencher quando as três partes estiverem prontas, com os números de `resultados/`)_
 
+## Apresentação
+
+A apresentação do trabalho está publicada em https://eduardomelo-dev.github.io/algebra-linear-vetrunia/ (arquivo `docs/index.html`, que também abre direto no navegador).
+
 ## Como executar
 
 - Python 3.10 ou mais novo, só a biblioteca padrão (nenhuma instalação extra).
