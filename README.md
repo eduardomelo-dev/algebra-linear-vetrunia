@@ -12,14 +12,16 @@ Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movend
 
 ## O jogo
 
-O jogo Vetrúnia (Godot 4.7.2) pode ser baixado na página de versões deste repositório:
-**https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/latest**
+A **versão beta** do jogo Vetrúnia (Godot 4.7.2) está na página de versões deste repositório, para a avaliação do trabalho:
+**https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/tag/jogo-beta**
+
+O jogo é dos autores, com todos os direitos reservados: não pode ser copiado, redistribuído, modificado nem usado em outros projetos sem autorização (veja [Licença](#licença)).
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
-| Windows 10/11 | `Vetrunia-1.0.0-windows.zip` | descompacte e abra `Vetrunia.exe`. Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o executável não tem assinatura paga). |
-| Linux x86_64 | `Vetrunia-1.0.0-linux.zip` | descompacte, rode `chmod +x Vetrunia.x86_64` e depois `./Vetrunia.x86_64`. |
-| macOS 11 ou mais novo | `Vetrunia-1.0.0-macos.zip` | descompacte e abra `Vetrunia.app` com **botão direito → Abrir** na primeira vez (assinatura local, sem notarização da Apple). |
+| Windows 10/11 | `Vetrunia-beta-windows.zip` | descompacte e abra `Vetrunia.exe`. Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o executável não tem assinatura paga). |
+| Linux x86_64 | `Vetrunia-beta-linux.zip` | descompacte, rode `chmod +x Vetrunia.x86_64` e depois `./Vetrunia.x86_64`. |
+| macOS 11 ou mais novo | `Vetrunia-beta-macos.zip` | descompacte e abra `Vetrunia.app` com **botão direito → Abrir** na primeira vez (assinatura local, sem notarização da Apple). |
 
 Controles principais: setas ou A/D para andar, Espaço para pular, **E** para abrir o Traçador perto de um fragmento, setas para montar o vetor e **Enter** para confirmar (também funciona com controle). O painel do Traçador mostra o vetor, a norma |v| e o ângulo, e o fragmento anda exatamente o vetor digitado. As fases 7 a 16 trocam a regra do Traçador (escalar, rotação, reflexão, combinação etc.), que são as transformações estudadas na Parte 2.
 
@@ -80,6 +82,14 @@ artigo/      artigo em PDF (a versão entregue vai pelo Classroom)
 - `partidas/sim_N.cfg`: tempo e estrelas de cada fase em 17 partidas do jogador simulado (piloto automático do jogo).
 
 Coordenadas: plano cartesiano do jogo, origem no canto inferior esquerdo, y para cima, 1 unidade = 1 bloco.
+
+## Licença
+
+© 2026 Antônio Batista de Araújo Neto, Eduardo de Melo Campêlo e Pedro Salviano de Araújo Neto. **Todos os direitos reservados.**
+
+O jogo Vetrúnia, o código, os dados, o artigo e a apresentação são dos autores. Sem autorização por escrito, é proibido copiar, redistribuir, modificar, criar obras derivadas ou usar qualquer parte deste material em outros projetos. A professora e a instituição podem baixar, executar e conferir tudo para avaliar o trabalho. O texto completo está em [`LICENSE`](LICENSE).
+
+A engine Godot (MIT) e as fontes (SIL Open Font License 1.1) são de terceiros e continuam sob as próprias licenças: veja [`LICENCAS-DE-TERCEIROS.md`](LICENCAS-DE-TERCEIROS.md).
 
 ## Uso de IA
 

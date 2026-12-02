@@ -1,0 +1,46 @@
+Vetrúnia e Álgebra Linear em Vetrúnia
+Copyright (c) 2026 Antônio Batista de Araújo Neto, Eduardo de Melo Campêlo e Pedro Salviano de Araújo Neto.
+TODOS OS DIREITOS RESERVADOS.
+
+1. O que esta licença protege
+
+Tudo o que está neste repositório e nas suas versões publicadas (releases), exceto os
+componentes de terceiros listados em LICENCAS-DE-TERCEIROS.md:
+
+- o jogo Vetrúnia, em qualquer versão (incluindo esta versão beta): executáveis, código,
+  fases, história, personagens, nomes, arte, sons, músicas e narração;
+- o código, os dados e os resultados do projeto (pastas codigo/, dados/, resultados/ e testes/);
+- o artigo, a apresentação e a documentação.
+
+2. O que é proibido sem autorização por escrito dos autores
+
+- copiar, redistribuir, publicar ou hospedar o jogo ou qualquer parte deste repositório;
+- modificar, traduzir ou criar obras derivadas;
+- usar o jogo, o código, a arte ou o texto em outros projetos, trabalhos acadêmicos ou produtos;
+- vender, alugar ou explorar comercialmente qualquer parte deste material.
+
+Estar publicado no GitHub não dá a ninguém licença de uso. O GitHub permite apenas ver o
+repositório e criar uma cópia (fork) dentro do próprio GitHub, conforme os seus Termos de
+Serviço; isso não autoriza nenhum dos usos acima.
+
+3. O que é permitido
+
+- A professora da disciplina de Álgebra Linear e Geometria Analítica e a instituição de ensino
+  podem baixar, executar, jogar e conferir o jogo e o código, somente para avaliar este
+  trabalho.
+- Os próprios autores podem usar o material livremente, inclusive na apresentação do trabalho.
+- Qualquer outra pessoa pode apenas ver o repositório no GitHub. Baixar ou jogar o jogo exige
+  autorização dos autores.
+
+4. Componentes de terceiros
+
+A engine Godot e as fontes usadas no jogo e na apresentação pertencem aos seus autores e
+continuam sob as próprias licenças (MIT e SIL Open Font License 1.1). Veja
+LICENCAS-DE-TERCEIROS.md e a pasta licencas/.
+
+5. Garantia
+
+O material é fornecido "no estado em que se encontra", sem garantia de qualquer tipo. A versão
+beta pode conter erros.
+
+Pedidos de autorização: abra uma issue neste repositório.
