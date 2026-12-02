@@ -8,7 +8,20 @@ Projeto da disciplina de Álgebra Linear e Geometria Analítica (Engenharia de S
 
 Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movendo fragmentos com vetores: cada fragmento está num ponto F e precisa chegar a um encaixe E, e em cada fase o deslocamento passa por uma regra diferente (multiplicar por escalar, girar, refletir, combinar dois vetores, exigir parcelas ortogonais ou de determinante não nulo). Este projeto usa os **dados reais do jogo** (os 60 pares fragmento/encaixe das 20 fases e 237 fases concluídas em 17 partidas do jogador simulado) e resolve cada fase com os métodos da disciplina: deslocamento e norma, transformações lineares e suas inversas, sistemas lineares pela regra de Cramer, produto escalar, reflexão e ajuste por mínimos quadrados.
 
-**Resultado principal:** _(preencher quando as três partes estiverem prontas, com os números de `resultados/`)_
+**Resultado principal:** as 20 fases do jogo têm solução exata com as ferramentas da disciplina. Os 60 deslocamentos v = E − F têm norma média 6,71 blocos (de √10 ≈ 3,16 a 10). Nas 22 posições com regra linear, a inversa da matriz da regra dá o vetor que o jogador deve digitar, e ele sai inteiro em 22 de 22. Na fase 9, a regra de Cramer resolve a·u + b·w = d com det(u, w) = 2, e só os pontos com dx + dy par são alcançáveis. Nas fases 11, 16 e 20, a decomposição d = a + b com a·b = 0 e det(a, b) ≠ 0 vale nos 11 fragmentos. Por mínimos quadrados (AᵀA·β = Aᵀy), o tempo médio do jogador simulado cresce cerca de 9,5 s por fase (tempo ≈ 28,11 + 9,52·fase, R² = 0,67).
+
+## O jogo
+
+O jogo Vetrúnia (Godot 4.7.2) pode ser baixado na página de versões deste repositório:
+**https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/latest**
+
+| Sistema | Arquivo | Como abrir |
+|---|---|---|
+| Windows 10/11 | `Vetrunia-1.0.0-windows.zip` | descompacte e abra `Vetrunia.exe`. Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o executável não tem assinatura paga). |
+| Linux x86_64 | `Vetrunia-1.0.0-linux.zip` | descompacte, rode `chmod +x Vetrunia.x86_64` e depois `./Vetrunia.x86_64`. |
+| macOS 11 ou mais novo | `Vetrunia-1.0.0-macos.zip` | descompacte e abra `Vetrunia.app` com **botão direito → Abrir** na primeira vez (assinatura local, sem notarização da Apple). |
+
+Controles principais: setas ou A/D para andar, Espaço para pular, **E** para abrir o Traçador perto de um fragmento, setas para montar o vetor e **Enter** para confirmar (também funciona com controle). O painel do Traçador mostra o vetor, a norma |v| e o ângulo, e o fragmento anda exatamente o vetor digitado. As fases 7 a 16 trocam a regra do Traçador (escalar, rotação, reflexão, combinação etc.), que são as transformações estudadas na Parte 2.
 
 ## Apresentação
 
@@ -16,22 +29,38 @@ A apresentação do trabalho está publicada em https://eduardomelo-dev.github.i
 
 ## Como executar
 
-- Python 3.10 ou mais novo, só a biblioteca padrão (nenhuma instalação extra).
-- Na raiz do repositório:
+- **Python:** 3.10 ou mais novo (testado com o 3.12.10).
+- **Bibliotecas:** só a biblioteca padrão do Python (`json`, `csv`, `math`, `fractions`, `pathlib`, `re`). Não é preciso instalar nada.
+- **Comando exato**, na raiz do repositório:
 
 ```
 python codigo/main.py
 ```
 
-Os resultados vão para `resultados/`. Os testes de cada parte rodam com `python testes/test_parte1.py` (e 2, 3).
+Ele lê `dados/`, roda as três partes, mostra as contas passo a passo e grava as tabelas em `resultados/`. Os testes de cada parte:
+
+```
+python testes/test_parte1.py
+python testes/test_parte2.py
+python testes/test_parte3.py
+```
+
+Para gerar os dados de novo a partir dos arquivos originais do jogo (o resultado é idêntico a `dados/`):
+
+```
+python codigo/extrair_dados_do_jogo.py dados/brutos/jogo dados/brutos/partidas
+```
 
 ## Estrutura
 
 ```
 codigo/      dados_jogo.py (leitura), main.py (executa tudo), parte1/2/3, extrair_dados_do_jogo.py
 dados/       fases.json (fases, fragmentos e regras) e partidas.csv (tempos do jogador simulado)
+  brutos/    arquivos originais do jogo de onde os dados saíram (mapas, cenas, saves das partidas)
 resultados/  tabelas geradas por cada parte
 testes/      conferências de cada parte com valores calculados à mão
+docs/        apresentação (GitHub Pages)
+artigo/      artigo em PDF (a versão entregue vai pelo Classroom)
 ```
 
 | Parte | Responsável | Conteúdo |
@@ -43,7 +72,14 @@ testes/      conferências de cada parte com valores calculados à mão
 
 ## Origem dos dados
 
-`dados/fases.json` e `dados/partidas.csv` foram extraídos do repositório do jogo (https://github.com/eduardomelo-dev/vetrunia) por `codigo/extrair_dados_do_jogo.py`.
+`dados/fases.json` e `dados/partidas.csv` foram extraídos do código do jogo Vetrúnia por `codigo/extrair_dados_do_jogo.py`. Os arquivos de origem estão em `dados/brutos/`:
+
+- `jogo/data/levels/level_NN.txt`: mapa de cada fase em texto (`A B D E` são os fragmentos, `a b d e` os encaixes);
+- `jogo/scenes/levels/level_NN.tscn`: cena de cada fase, de onde sai a regra do Traçador (`tracer_rule`);
+- `jogo/scripts/managers/game.gd`: nome e tema de cada fase;
+- `partidas/sim_N.cfg`: tempo e estrelas de cada fase em 17 partidas do jogador simulado (piloto automático do jogo).
+
+Coordenadas: plano cartesiano do jogo, origem no canto inferior esquerdo, y para cima, 1 unidade = 1 bloco.
 
 ## Uso de IA
 
