@@ -12,6 +12,8 @@ Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movend
 
 ## O jogo
 
+![Vetrúnia: o Traçador mostra o vetor digitado e a regra de rotação R·(x, y) = (−y, x) da fase](imagens/jogo-tracador.png)
+
 A **versão beta** do jogo Vetrúnia (Godot 4.7.2) está na página de versões deste repositório, para a avaliação do trabalho:
 **https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/tag/jogo-beta**
 
