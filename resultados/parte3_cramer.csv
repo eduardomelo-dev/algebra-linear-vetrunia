@@ -1,0 +1,4 @@
+fase,fragmento,d,det_d_w,det_u_d,a,b,alcancavel,confere
+9,A,"(-2, -8)",-10,-6,-5,-3,True,True
+9,B,"(-1, -7)",-8,-6,-4,-3,True,True
+9,D,"(6, -8)",-2,-14,-1,-7,True,True
