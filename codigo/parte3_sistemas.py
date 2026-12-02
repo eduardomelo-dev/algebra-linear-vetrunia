@@ -7,6 +7,21 @@ Nas fases 11, 16 e 20 o deslocamento d = E − F é dividido em duas parcelas, c
 No fim, uma reta é ajustada ao tempo médio por fase, resolvendo as equações normais AᵀA·β = Aᵀy.
 
 As contas são feitas à mão com frações exatas, sem numpy.
+
+O que foi implementado:
+  produto_escalar, sao_ortogonais   a·b e o teste a·b = 0
+  det                               determinante de dois vetores do plano
+  cramer, alcancavel                solução de a·u + b·w = d e se ela é inteira (fase 9)
+  decompor                          d = a + b com parcelas nos eixos (fases 11, 16 e 20)
+  reflexao                          v − 2(v·n)n, com n unitário
+  equacoes_normais, minimos_quadrados, r_quadrado
+                                    reta ajustada aos dados e a qualidade do ajuste
+  medias_por_fase                   prepara os tempos de dados/partidas.csv
+  texto, gravar                     formatação na tela e gravação dos CSVs
+  executar                          aplica tudo aos dados do jogo (chamada por main.py)
+
+Arquivos gerados em resultados/: parte3_cramer.csv, parte3_decomposicoes.csv, parte3_reflexao.csv,
+parte3_minimos_quadrados.csv e parte3_reta.csv.
 """
 import csv
 import math
@@ -20,22 +35,29 @@ TEMPO_MINIMO = 1  # segundos; abaixo disso o simulador pulou a fase
 
 
 def produto_escalar(a, b):
-    """a·b = aₓ·bₓ + a_y·b_y."""
+    """a·b = aₓ·bₓ + a_y·b_y = |a||b|cos θ, em que θ é o ângulo entre a e b."""
     return a[0] * b[0] + a[1] * b[1]
 
 
 def sao_ortogonais(a, b) -> bool:
-    """a e b são ortogonais quando a·b = 0."""
+    """a e b são ortogonais quando a·b = 0 (o vetor nulo é ortogonal a todos)."""
     return produto_escalar(a, b) == 0
 
 
 def det(a, b):
-    """det(a, b) = aₓ·b_y − a_y·bₓ; é zero quando a e b são paralelos."""
+    """det(a, b) = aₓ·b_y − a_y·bₓ.
+
+    É a área, com sinal, do paralelogramo de lados a e b; é zero quando eles são paralelos.
+    """
     return a[0] * b[1] - a[1] * b[0]
 
 
 def cramer(u, w, d) -> Vetor:
-    """Resolve a·u + b·w = d: a = det(d, w)/det(u, w) e b = det(u, d)/det(u, w)."""
+    """Resolve a·u + b·w = d: a = det(d, w)/det(u, w) e b = det(u, d)/det(u, w).
+
+    Cada incógnita troca a sua coluna por d no numerador. As frações mantêm a resposta exata.
+    Exemplo: cramer((1, 1), (−1, 1), (3, 1)) = (2, −1). Dá ValueError se det(u, w) = 0.
+    """
     D = det(u, w)
     if D == 0:
         raise ValueError("det(u, w) = 0: u e w são paralelos e não há solução única")
@@ -43,12 +65,19 @@ def cramer(u, w, d) -> Vetor:
 
 
 def alcancavel(u, w, d) -> bool:
-    """Diz se d = a·u + b·w com a e b inteiros (os únicos que o jogador consegue digitar)."""
+    """Diz se d = a·u + b·w com a e b inteiros (os únicos que o jogador consegue digitar).
+
+    Como det(u, w) ≠ 0, u e w geram todo o plano com a e b reais; com inteiros, só parte dos pontos.
+    Na fase 9, d é alcançável quando dₓ + d_y é par.
+    """
     return all(c.denominator == 1 for c in cramer(u, w, d))
 
 
 def decompor(d) -> tuple:
-    """Divide d = a + b com a = (dₓ, 0) e b = (0, d_y), conferindo a·b = 0 e det(a, b) ≠ 0."""
+    """Divide d = a + b com a = (dₓ, 0) e b = (0, d_y), conferindo a·b = 0 e det(a, b) ≠ 0.
+
+    Aqui det(a, b) = dₓ·d_y, então dá ValueError quando d está sobre um dos eixos.
+    """
     a, b = (d[0], 0), (0, d[1])
     if not sao_ortogonais(a, b):
         raise ValueError("as parcelas não são ortogonais")
@@ -58,7 +87,11 @@ def decompor(d) -> tuple:
 
 
 def reflexao(v, n) -> tuple:
-    """Reflete v na reta perpendicular a n: v − 2(v·n)n, com n unitário."""
+    """Reflete v na reta perpendicular a n: v − 2(v·n)n, com n unitário.
+
+    (v·n)n é a projeção de v em n: tirá-la uma vez leva v até a reta; duas vezes, ao outro lado.
+    Exemplo: reflexao((3, −2), (0, 1)) = (3, 2). Dá ValueError se n não for unitário.
+    """
     if not math.isclose(produto_escalar(n, n), 1):
         raise ValueError("n precisa ser unitário (n·n = 1)")
     k = 2 * produto_escalar(v, n)
@@ -66,7 +99,10 @@ def reflexao(v, n) -> tuple:
 
 
 def equacoes_normais(xs, ys) -> tuple:
-    """AᵀA e Aᵀy para A com linhas (1, xᵢ): [[n, Σx], [Σx, Σx²]] e (Σy, Σxy)."""
+    """AᵀA e Aᵀy para A com linhas (1, xᵢ): [[n, Σx], [Σx, Σx²]] e (Σy, Σxy).
+
+    Elas dizem que o resíduo é ortogonal às colunas de A: Aᵀ(y − Aβ) = 0, isto é, AᵀAβ = Aᵀy.
+    """
     if len(xs) != len(ys):
         raise ValueError("xs e ys precisam ter o mesmo tamanho")
     sx = sum(xs)
@@ -76,14 +112,21 @@ def equacoes_normais(xs, ys) -> tuple:
 
 
 def minimos_quadrados(xs, ys) -> Vetor:
-    """Reta y = β₀ + β₁x: devolve (β₀, β₁), solução de AᵀA·β = Aᵀy por Cramer."""
+    """Reta y = β₀ + β₁x: devolve (β₀, β₁), solução de AᵀA·β = Aᵀy por Cramer.
+
+    Aβ é a projeção ortogonal de y no plano gerado pelas colunas de A, ou seja, o ponto desse plano
+    mais próximo de y. Dá ValueError se todos os x forem iguais (AᵀA singular).
+    """
     AtA, Aty = equacoes_normais(xs, ys)
     coluna0, coluna1 = (AtA[0][0], AtA[1][0]), (AtA[0][1], AtA[1][1])
     return cramer(coluna0, coluna1, Aty)
 
 
 def r_quadrado(xs, ys, b0, b1):
-    """R² = 1 − Σ(y − ŷ)²/Σ(y − ȳ)²: fração da variação de y explicada pela reta."""
+    """R² = 1 − Σ(y − ŷ)²/Σ(y − ȳ)²: fração da variação de y explicada pela reta.
+
+    Supõe que os y não são todos iguais (senão o denominador é zero).
+    """
     media = sum(ys) / Fraction(len(ys))
     sq_residuos = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(xs, ys))
     sq_total = sum((y - media) ** 2 for y in ys)
@@ -91,7 +134,10 @@ def r_quadrado(xs, ys, b0, b1):
 
 
 def medias_por_fase(partidas: list[dict]) -> tuple[list[int], list[Fraction], list[int]]:
-    """Fases, tempo médio de cada uma e nº de registros, ignorando tempos menores que 1 s."""
+    """Fases, tempo médio de cada uma e nº de registros, ignorando tempos menores que 1 s.
+
+    Fraction(str(t)) lê o decimal exato do CSV; Fraction(t) traria o arredondamento do float.
+    """
     tempos = {}
     for p in partidas:
         if p["tempo_s"] >= TEMPO_MINIMO:
@@ -101,10 +147,12 @@ def medias_por_fase(partidas: list[dict]) -> tuple[list[int], list[Fraction], li
 
 
 def texto(v) -> str:
+    """Escreve o vetor como (x, y)."""
     return "(" + ", ".join(str(c) for c in v) + ")"
 
 
 def gravar(caminho, linhas: list[dict]) -> None:
+    """Grava as linhas em CSV; o cabeçalho são as chaves da primeira linha."""
     with open(caminho, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(linhas[0].keys()))
         w.writeheader()
@@ -112,7 +160,11 @@ def gravar(caminho, linhas: list[dict]) -> None:
 
 
 def executar(dados: dict, pasta_resultados) -> None:
-    """Resolve as fases 9, 11, 16 e 20, mostra uma reflexão e ajusta a reta dos tempos."""
+    """Resolve as fases 9, 11, 16 e 20, mostra uma reflexão e ajusta a reta dos tempos.
+
+    Mostra o passo a passo na tela e grava as tabelas parte3_*.csv em pasta_resultados.
+    A reta usa as médias das fases, todas com o mesmo peso, e não os registros um a um.
+    """
     from dados_jogo import carregar_partidas, pares
 
     todos = [{**p, "d": (p["E"][0] - p["F"][0], p["E"][1] - p["F"][1])} for p in pares(dados)]

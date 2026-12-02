@@ -1,4 +1,8 @@
-"""Testes da Parte 3 com valores conferidos à mão. Uso: python testes/test_parte3.py"""
+"""Testes da Parte 3 com valores conferidos à mão. Uso: python testes/test_parte3.py
+
+Cobre produto escalar, determinante, Cramer (com a fase 9), decomposição, reflexão, mínimos quadrados
+(com o resíduo ortogonal às colunas de A), o filtro de 1 s e as entradas que devem dar ValueError.
+"""
 import pathlib
 import sys
 from fractions import Fraction
@@ -10,6 +14,7 @@ from parte3_sistemas import (alcancavel, cramer, decompor, det, equacoes_normais
 
 
 def deve_falhar(funcao, *args) -> None:
+    """Confere que funcao(*args) dá ValueError."""
     try:
         funcao(*args)
     except ValueError:
@@ -18,6 +23,7 @@ def deve_falhar(funcao, *args) -> None:
 
 
 def teste() -> None:
+    """Roda todas as conferências; para no primeiro assert que falhar."""
     u, w = (1, 1), (-1, 1)
 
     # produto escalar e determinante
