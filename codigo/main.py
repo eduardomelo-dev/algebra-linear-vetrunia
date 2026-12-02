@@ -21,6 +21,7 @@ PARTES = [
 
 
 def main() -> None:
+    """Carrega as fases e roda, em ordem, cada parte que existir em codigo/."""
     RESULTADOS.mkdir(exist_ok=True)
     dados = carregar_fases()
     print(f"Dados do jogo: {len(dados['fases'])} fases\n")

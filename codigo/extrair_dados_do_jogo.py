@@ -21,6 +21,7 @@ LETRAS = "ABDE"
 
 
 def blocos(mapa: pathlib.Path) -> tuple[int, dict[str, list[tuple[int, int]]]]:
+    """Lê o mapa em texto e devolve a altura e os blocos (x, y) de cada letra, já com y para cima."""
     linhas = mapa.read_text(encoding="utf-8").splitlines()
     altura = len(linhas)
     achados: dict[str, list[tuple[int, int]]] = {}
@@ -44,6 +45,7 @@ def fase_1(jogo: pathlib.Path) -> list[dict]:
 
 
 def main(argv: list[str]) -> None:
+    """Gera dados/fases.json a partir do jogo e, se receber a pasta dos saves, dados/partidas.csv."""
     jogo = pathlib.Path(argv[1])
     raiz = pathlib.Path(__file__).resolve().parent.parent
     game_gd = (jogo / "scripts/managers/game.gd").read_text(encoding="utf-8")

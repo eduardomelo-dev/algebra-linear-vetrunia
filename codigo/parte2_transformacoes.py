@@ -15,6 +15,7 @@ Vetor = tuple[Fraction, Fraction]
 
 
 def matriz(a, b, c, d) -> Matriz:
+    """Monta a matriz 2x2 [a b; c d] com frações exatas (sem erro de arredondamento)."""
     return [[Fraction(a), Fraction(b)], [Fraction(c), Fraction(d)]]
 
 
@@ -62,6 +63,7 @@ def texto(v) -> str:
 
 
 def texto_matriz(M: Matriz) -> str:
+    """Escreve a matriz como [a b; c d] para mostrar na saída."""
     return "[" + "; ".join(" ".join(str(c) for c in linha) for linha in M) + "]"
 
 
