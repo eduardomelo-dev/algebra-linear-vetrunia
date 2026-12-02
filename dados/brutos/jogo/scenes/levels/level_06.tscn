@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_base.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goal.tscn" id="3_goal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/levels/deep_background.gd" id="5_bg"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tracer.tscn" id="8_tracer"]
+
+[node name="Level06" type="Node2D"]
+script = ExtResource("1_level")
+level_number = 6
+level_name = "Guardião Nulo"
+objective_text = "derrote o Guardião Nulo"
+region = "cidadela"
+map_rows = PackedStringArray("........................................", "........................................", "........................................", "........................................", "........................................", "........................................", "........................................", "........................................", "....................G...................", "........................................", "........................................", ".................######.................", "........................................", "........................................", "......#####..................#####......", "........................................", "........................................", "...P................................X...", "########################################", "########################################", "########################################", "########################################", "########################################")
+intro_message = "Esta é a sala do Guardião Nulo. Desvie dos projéteis (são vetores!), acerte disparos e golpes e espere o núcleo se abrir."
+star_times = Vector2(75, 130)
+tracer_time_limit = 6.0
+slot_hold_time = 0.0
+tracer_rule = ""
+boss_kind = ""
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("5_bg")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.95, 0.94, 1, 1)
+
+[node name="Spawn" type="Marker2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="Goal" parent="." instance=ExtResource("3_goal")]
+
+[node name="Tracer" parent="." instance=ExtResource("8_tracer")]
+
+[node name="Hud" parent="." instance=ExtResource("4_hud")]

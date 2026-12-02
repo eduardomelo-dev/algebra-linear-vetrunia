@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/level_base.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goal.tscn" id="3_goal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/levels/deep_background.gd" id="5_bg"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fragment.tscn" id="6_fragment"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/bridge_slot.tscn" id="7_slot"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tracer.tscn" id="8_tracer"]
+[ext_resource type="Script" path="res://scripts/enemies/versor.gd" id="9_versor"]
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1_level")
+level_number = 1
+level_name = "O Primeiro Traço"
+objective_text = "restaure a ponte com o Traçador (E) e alcance o Portal do Fluxo"
+platforms = Array[Rect2i]([Rect2i(-1, -8, 1, 31), Rect2i(0, 18, 20, 5), Rect2i(20, 16, 6, 7), Rect2i(29, 16, 8, 7), Rect2i(40, 14, 4, 1), Rect2i(47, 12, 4, 1), Rect2i(54, 15, 10, 8), Rect2i(70, 15, 12, 8), Rect2i(82, 13, 10, 10), Rect2i(96, 14, 24, 9), Rect2i(120, -8, 1, 31)])
+level_size_tiles = Vector2i(120, 23)
+kill_y_tiles = 26
+star_times = Vector2(25, 45)
+intro_message = "Kael, a Ruptura partiu a ponte adiante. Perto do fragmento brilhante, aperte E e trace o vetor que o leva até o encaixe."
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("5_bg")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.95, 0.94, 1, 1)
+
+[node name="Fragment" parent="." instance=ExtResource("6_fragment")]
+position = Vector2(1024, 320)
+size_tiles = Vector2i(4, 1)
+display_name = "Fragmento da ponte"
+
+[node name="BridgeSlot" parent="." instance=ExtResource("7_slot")]
+position = Vector2(1056, 240)
+target_path = NodePath("../Fragment")
+size_tiles = Vector2i(4, 1)
+
+[node name="Versor1" type="Node2D" parent="."]
+script = ExtResource("9_versor")
+position = Vector2(520, 248)
+distance_tiles = 4.0
+
+[node name="Versor2" type="Node2D" parent="."]
+script = ExtResource("9_versor")
+position = Vector2(1192, 232)
+distance_tiles = 5.0
+
+[node name="Versor3" type="Node2D" parent="."]
+script = ExtResource("9_versor")
+position = Vector2(1608, 216)
+distance_tiles = 6.0
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(48, 288)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(48, 288)
+
+[node name="Goal" parent="." instance=ExtResource("3_goal")]
+position = Vector2(1864, 224)
+
+[node name="Tracer" parent="." instance=ExtResource("8_tracer")]
+
+[node name="Hud" parent="." instance=ExtResource("4_hud")]
