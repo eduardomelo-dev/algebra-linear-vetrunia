@@ -1,0 +1,921 @@
+{
+ "fonte": "jogo Vetrúnia, https://github.com/eduardomelo-dev/vetrunia (mapas das fases e regras do Traçador)",
+ "coordenadas": "plano cartesiano, origem no canto inferior esquerdo, y para cima, 1 unidade = 1 bloco",
+ "regras": {
+  "escalar": {
+   "descricao": "o Traçador multiplica o vetor digitado por k",
+   "k": 2
+  },
+  "rotacao": {
+   "descricao": "o Traçador gira o vetor digitado 90 graus no sentido anti-horário"
+  },
+  "reflexao": {
+   "descricao": "o Traçador reflete o vetor digitado no eixo y"
+  },
+  "combinacao": {
+   "descricao": "o jogador digita (a, b) e o fragmento anda a·u + b·w",
+   "u": [
+    1,
+    1
+   ],
+   "w": [
+    -1,
+    1
+   ]
+  },
+  "norma": {
+   "descricao": "o deslocamento não pode ter norma maior que o limite",
+   "limite": 9
+  },
+  "soma": {
+   "descricao": "o deslocamento é montado em duas parcelas, v = a + b"
+  },
+  "ortogonal": {
+   "descricao": "v = a + b com a·b = 0"
+  },
+  "determinante": {
+   "descricao": "v = a + b com det(a, b) diferente de 0"
+  }
+ },
+ "fases": [
+  {
+   "fase": 1,
+   "nome": "O Primeiro Traço",
+   "tema": "vetor deslocamento",
+   "regra": "",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      64,
+      2
+     ],
+     "E": [
+      66,
+      7
+     ],
+     "largura": 2
+    }
+   ]
+  },
+  {
+   "fase": 2,
+   "nome": "Direções Perdidas",
+   "tema": "componentes x e y",
+   "regra": "",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      25,
+      10
+     ],
+     "E": [
+      25,
+      4
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      55,
+      11
+     ],
+     "E": [
+      61,
+      6
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 3,
+   "nome": "O Salto do Fluxo",
+   "tema": "dash: vetores unitários",
+   "regra": "",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      44,
+      3
+     ],
+     "E": [
+      44,
+      8
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 4,
+   "nome": "A Ponte Partida",
+   "tema": "componentes negativas",
+   "regra": "",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      20,
+      9
+     ],
+     "E": [
+      17,
+      4
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      28,
+      1
+     ],
+     "E": [
+      24,
+      4
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      35,
+      10
+     ],
+     "E": [
+      31,
+      4
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 5,
+   "nome": "Dois Caminhos",
+   "tema": "subtração sob pressão",
+   "regra": "",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      13,
+      9
+     ],
+     "E": [
+      15,
+      4
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      24,
+      10
+     ],
+     "E": [
+      22,
+      4
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 6,
+   "nome": "Guardião Nulo",
+   "tema": "chefe: vetores de ataque",
+   "regra": "",
+   "fragmentos": []
+  },
+  {
+   "fase": 7,
+   "nome": "Soma de Caminhos",
+   "tema": "soma de vetores",
+   "regra": "soma",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      238,
+      15
+     ],
+     "E": [
+      237,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      370,
+      15
+     ],
+     "E": [
+      371,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      564,
+      16
+     ],
+     "E": [
+      567,
+      8
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 8,
+   "nome": "Escala do Vento",
+   "tema": "multiplicação por escalar",
+   "regra": "escalar",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      231,
+      13
+     ],
+     "E": [
+      231,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      371,
+      5
+     ],
+     "E": [
+      369,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      523,
+      14
+     ],
+     "E": [
+      523,
+      6
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 9,
+   "nome": "Combinações",
+   "tema": "combinação linear",
+   "regra": "combinacao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      166,
+      19
+     ],
+     "E": [
+      164,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      260,
+      18
+     ],
+     "E": [
+      259,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      372,
+      15
+     ],
+     "E": [
+      378,
+      7
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 10,
+   "nome": "Norma do Abismo",
+   "tema": "norma |v|",
+   "regra": "norma",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      203,
+      7
+     ],
+     "E": [
+      200,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      332,
+      18
+     ],
+     "E": [
+      336,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      534,
+      16
+     ],
+     "E": [
+      535,
+      10
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 11,
+   "nome": "Produto Escalar",
+   "tema": "produto escalar",
+   "regra": "ortogonal",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      299,
+      11
+     ],
+     "E": [
+      298,
+      5
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      437,
+      16
+     ],
+     "E": [
+      436,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      660,
+      14
+     ],
+     "E": [
+      663,
+      8
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 12,
+   "nome": "Projeções",
+   "tema": "projeção",
+   "regra": "projecao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      286,
+      18
+     ],
+     "E": [
+      290,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      378,
+      19
+     ],
+     "E": [
+      377,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      472,
+      13
+     ],
+     "E": [
+      473,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      588,
+      14
+     ],
+     "E": [
+      593,
+      6
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 13,
+   "nome": "Base e Coordenadas",
+   "tema": "base e coordenadas",
+   "regra": "base",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      281,
+      13
+     ],
+     "E": [
+      282,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      370,
+      14
+     ],
+     "E": [
+      369,
+      8
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      451,
+      17
+     ],
+     "E": [
+      457,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      563,
+      19
+     ],
+     "E": [
+      566,
+      12
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 14,
+   "nome": "Rotação",
+   "tema": "matriz de rotação",
+   "regra": "rotacao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      177,
+      15
+     ],
+     "E": [
+      176,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      267,
+      13
+     ],
+     "E": [
+      273,
+      5
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      421,
+      6
+     ],
+     "E": [
+      420,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      577,
+      16
+     ],
+     "E": [
+      579,
+      10
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 15,
+   "nome": "Transformações",
+   "tema": "transformação linear",
+   "regra": "reflexao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      284,
+      13
+     ],
+     "E": [
+      286,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      376,
+      19
+     ],
+     "E": [
+      378,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      483,
+      13
+     ],
+     "E": [
+      488,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      612,
+      17
+     ],
+     "E": [
+      618,
+      10
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 16,
+   "nome": "Determinante",
+   "tema": "determinante",
+   "regra": "determinante",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      509,
+      4
+     ],
+     "E": [
+      510,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      627,
+      4
+     ],
+     "E": [
+      630,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      735,
+      18
+     ],
+     "E": [
+      739,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      897,
+      15
+     ],
+     "E": [
+      896,
+      7
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 17,
+   "nome": "Reflexos Partidos",
+   "tema": "reflexão",
+   "regra": "reflexao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      463,
+      4
+     ],
+     "E": [
+      466,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      559,
+      15
+     ],
+     "E": [
+      558,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      669,
+      16
+     ],
+     "E": [
+      672,
+      9
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      777,
+      16
+     ],
+     "E": [
+      777,
+      8
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 18,
+   "nome": "Eixos Perdidos",
+   "tema": "base e coordenadas",
+   "regra": "base",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      339,
+      13
+     ],
+     "E": [
+      337,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      571,
+      14
+     ],
+     "E": [
+      572,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      722,
+      3
+     ],
+     "E": [
+      721,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      876,
+      14
+     ],
+     "E": [
+      882,
+      6
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 19,
+   "nome": "Órbita Desfeita",
+   "tema": "matriz de rotação",
+   "regra": "rotacao",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      296,
+      18
+     ],
+     "E": [
+      300,
+      11
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      655,
+      13
+     ],
+     "E": [
+      654,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      764,
+      15
+     ],
+     "E": [
+      766,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      993,
+      12
+     ],
+     "E": [
+      993,
+      6
+     ],
+     "largura": 4
+    }
+   ]
+  },
+  {
+   "fase": 20,
+   "nome": "O Absoluto Vetorial",
+   "tema": "determinante e transformações",
+   "regra": "determinante",
+   "fragmentos": [
+    {
+     "id": "A",
+     "F": [
+      468,
+      15
+     ],
+     "E": [
+      470,
+      7
+     ],
+     "largura": 4
+    },
+    {
+     "id": "B",
+     "F": [
+      754,
+      4
+     ],
+     "E": [
+      756,
+      8
+     ],
+     "largura": 4
+    },
+    {
+     "id": "D",
+     "F": [
+      882,
+      9
+     ],
+     "E": [
+      880,
+      12
+     ],
+     "largura": 4
+    },
+    {
+     "id": "E",
+     "F": [
+      1029,
+      8
+     ],
+     "E": [
+      1028,
+      11
+     ],
+     "largura": 4
+    }
+   ]
+  }
+ ]
+}
