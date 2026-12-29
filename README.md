@@ -17,7 +17,7 @@ Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movend
 A **versão beta** do jogo Vetrúnia (Godot 4.7.2) está na página de versões deste repositório, para a avaliação do trabalho:
 **https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/tag/jogo-beta**
 
-O jogo é dos autores, com todos os direitos reservados: não pode ser copiado, redistribuído, modificado nem usado em outros projetos sem autorização (veja [Licença](#licença)).
+O jogo é de Eduardo de Melo Campêlo, com todos os direitos reservados: não pode ser copiado, redistribuído, modificado nem usado em outros projetos sem autorização (veja [Licença](#licença)).
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
@@ -87,9 +87,11 @@ Coordenadas: plano cartesiano do jogo, origem no canto inferior esquerdo, y para
 
 ## Licença
 
-© 2026 Antônio Batista de Araújo Neto, Eduardo de Melo Campêlo e Pedro Salviano de Araújo Neto. **Todos os direitos reservados.**
+**Jogo Vetrúnia:** © 2026 Eduardo de Melo Campêlo. **Todos os direitos reservados.**
 
-O jogo Vetrúnia, o código, os dados, o artigo e a apresentação são dos autores. Sem autorização por escrito, é proibido copiar, redistribuir, modificar, criar obras derivadas ou usar qualquer parte deste material em outros projetos. A professora e a instituição podem baixar, executar e conferir tudo para avaliar o trabalho. O texto completo está em [`LICENSE`](LICENSE).
+**Trabalho acadêmico** (código em Python, artigo e apresentação): © 2026 Antônio Batista de Araújo Neto, Eduardo de Melo Campêlo e Pedro Salviano de Araújo Neto. **Todos os direitos reservados.**
+
+Sem autorização por escrito, é proibido copiar, redistribuir, modificar, criar obras derivadas ou usar qualquer parte deste material em outros projetos. A professora e a instituição podem baixar, executar e conferir tudo para avaliar o trabalho. O texto completo está em [`LICENSE`](LICENSE).
 
 A engine Godot (MIT) e as fontes (SIL Open Font License 1.1) são de terceiros e continuam sob as próprias licenças: veja [`LICENCAS-DE-TERCEIROS.md`](LICENCAS-DE-TERCEIROS.md).
 

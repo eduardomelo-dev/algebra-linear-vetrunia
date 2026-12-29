@@ -1,6 +1,6 @@
 # Licenças de terceiros
 
-Todo o resto deste repositório e do jogo Vetrúnia é dos autores, com todos os direitos reservados (veja `LICENSE`). Os componentes abaixo não são nossos e continuam sob as licenças dos seus autores.
+O jogo Vetrúnia é de Eduardo de Melo Campêlo e o trabalho acadêmico é dos seus autores, com todos os direitos reservados (veja `LICENSE`). Os componentes abaixo não são nossos e continuam sob as licenças dos seus autores.
 
 | Componente | Onde é usado | Licença | Texto |
 |---|---|---|---|

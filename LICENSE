@@ -1,4 +1,6 @@
 Vetrúnia e Álgebra Linear em Vetrúnia
+Jogo Vetrúnia: Copyright (c) 2026 Eduardo de Melo Campêlo.
+Trabalho acadêmico Álgebra Linear em Vetrúnia (codigo/, testes/, resultados/, artigo e apresentação):
 Copyright (c) 2026 Antônio Batista de Araújo Neto, Eduardo de Melo Campêlo e Pedro Salviano de Araújo Neto.
 TODOS OS DIREITOS RESERVADOS.
 
@@ -8,9 +10,12 @@ Tudo o que está neste repositório e nas suas versões publicadas (releases), e
 componentes de terceiros listados em LICENCAS-DE-TERCEIROS.md:
 
 - o jogo Vetrúnia, em qualquer versão (incluindo esta versão beta): executáveis, código,
-  fases, história, personagens, nomes, arte, sons, músicas e narração;
-- o código, os dados e os resultados do projeto (pastas codigo/, dados/, resultados/ e testes/);
+  fases, história, personagens, nomes, arte, sons, músicas e narração, e os arquivos do jogo em
+  dados/. O jogo pertence somente a Eduardo de Melo Campêlo;
+- o código e os resultados do trabalho acadêmico (pastas codigo/, resultados/ e testes/);
 - o artigo, a apresentação e a documentação.
+
+Nas seções abaixo, a autorização para usar o jogo é dada somente por Eduardo de Melo Campêlo.
 
 2. O que é proibido sem autorização por escrito dos autores
 
