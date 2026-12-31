@@ -14,7 +14,7 @@ Vetrúnia é um jogo de plataforma 2D em que o jogador reconstrói pontes movend
 
 ![Vetrúnia: o Traçador mostra o vetor digitado e a regra de rotação R·(x, y) = (−y, x) da fase](imagens/jogo-tracador.png)
 
-A **versão beta** do jogo Vetrúnia (Godot 4.7.2) está na página de versões deste repositório, para a avaliação do trabalho:
+A **versão beta** do jogo Vetrúnia (1.2.0, Godot 4.7.2) está na página de versões deste repositório, para a avaliação do trabalho:
 **https://github.com/eduardomelo-dev/algebra-linear-vetrunia/releases/tag/jogo-beta**
 
 O jogo é de Eduardo de Melo Campêlo, com todos os direitos reservados: não pode ser copiado, redistribuído, modificado nem usado em outros projetos sem autorização (veja [Licença](#licença)).
@@ -25,7 +25,9 @@ O jogo é de Eduardo de Melo Campêlo, com todos os direitos reservados: não po
 | Linux x86_64 | `Vetrunia-beta-linux.zip` | descompacte, rode `chmod +x Vetrunia.x86_64` e depois `./Vetrunia.x86_64`. |
 | macOS 11 ou mais novo | `Vetrunia-beta-macos.zip` | descompacte e abra `Vetrunia.app` com **botão direito → Abrir** na primeira vez (assinatura local, sem notarização da Apple). |
 
-Controles principais: setas ou A/D para andar, Espaço para pular, **E** para abrir o Traçador perto de um fragmento, setas para montar o vetor e **Enter** para confirmar (também funciona com controle). O painel do Traçador mostra o vetor, a norma |v| e o ângulo, e o fragmento anda exatamente o vetor digitado. As fases 7 a 16 trocam a regra do Traçador (escalar, rotação, reflexão, combinação etc.), que são as transformações estudadas na Parte 2.
+Controles principais: setas ou A/D para andar, Espaço para pular, **E** para abrir o Traçador perto de um fragmento, setas para montar o vetor e **Enter** para confirmar (também funciona com controle). No combate, **L** atira, **J** golpeia e **G** ergue um bloco de pedra. **Para ver as contas na tela, ligue Opções → Jogo → "Mostrar contas":** o painel do Traçador passa a mostrar o vetor, a norma |v| e o ângulo. O fragmento anda exatamente o vetor digitado. As fases 7 a 16 trocam a regra do Traçador (escalar, rotação, reflexão, combinação etc.), que são as transformações estudadas na Parte 2.
+
+O combate também usa a disciplina: o tiro crava um vetor **a**, o golpe soma um vetor **b**, e o inimigo é arremessado na direção de R = a + b.
 
 ## Apresentação
 
@@ -83,6 +85,8 @@ artigo/      artigo em PDF (a versão entregue vai pelo Classroom)
 - `jogo/scripts/managers/game.gd`: nome e tema de cada fase;
 - `partidas/sim_N.cfg`: tempo e estrelas de cada fase em 17 partidas do jogador simulado (piloto automático do jogo).
 
+Os dados são da primeira versão beta (dezembro de 2026). Na versão 1.2.0 as posições dos 60 pares e as regras das 20 fases são as mesmas, então os resultados valem para ela; os tempos das partidas foram medidos na primeira beta.
+
 Coordenadas: plano cartesiano do jogo, origem no canto inferior esquerdo, y para cima, 1 unidade = 1 bloco.
 
 ## Licença
@@ -93,7 +97,7 @@ Coordenadas: plano cartesiano do jogo, origem no canto inferior esquerdo, y para
 
 Sem autorização por escrito, é proibido copiar, redistribuir, modificar, criar obras derivadas ou usar qualquer parte deste material em outros projetos. A professora e a instituição podem baixar, executar e conferir tudo para avaliar o trabalho. O texto completo está em [`LICENSE`](LICENSE).
 
-A engine Godot (MIT) e as fontes (SIL Open Font License 1.1) são de terceiros e continuam sob as próprias licenças: veja [`LICENCAS-DE-TERCEIROS.md`](LICENCAS-DE-TERCEIROS.md).
+A engine Godot (MIT), parte dos efeitos visuais (pixelfx, MIT) e as fontes (SIL Open Font License 1.1) são de terceiros e continuam sob as próprias licenças: veja [`LICENCAS-DE-TERCEIROS.md`](LICENCAS-DE-TERCEIROS.md).
 
 ## Uso de IA
 
